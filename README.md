@@ -1,149 +1,66 @@
-# MEYAR — Saudi Contract Compliance Agent
+# MEYAR — AI-Powered Contract Compliance System
 
-Upload a PDF contract. MEYAR extracts every clause, matches it against the Saudi Government Tenders and Procurement Law (GTPL) using RAG, and returns a structured compliance report with scores, risks, recommendations, and a ready-to-send negotiation letter.
+MEYAR is an AI-powered contract compliance system that helps organizations evaluate commercial contracts against Saudi regulations.
 
----
+The platform allows users to upload contracts, extract contract content, retrieve relevant legal knowledge using RAG, analyze compliance risks with AI, and generate a compliance report with scores and actionable recommendations.
 
-## Project structure
+## Problem
 
-```
-MEYAR-2/
-├── backend/
-│   ├── main.py              # FastAPI app
-│   ├── pdf_parser.py        # PyMuPDF text extraction
-│   ├── rag_service.py       # ChromaDB + sentence-transformers
-│   ├── claude_service.py    # OpenAI API analysis
-│   ├── schemas.py           # Pydantic response models
-│   ├── requirements.txt
-│   ├── .env.example
-│   ├── knowledge_base/
-│   │   └── GTPL_v04_EN_only.jsonl
-│   └── chroma_db/           # Auto-created on first run
-└── frontend/
-    ├── src/
-    │   ├── App.jsx
-    │   ├── lib/api.js        # API helper with mock fallback
-    │   └── sections/
-    └── package.json
-```
+Organizations rely heavily on contracts, but manual contract review is time-consuming, expensive, and difficult to scale. For small and medium businesses, continuous legal review may not always be accessible.
 
----
+Non-compliant clauses can lead to legal, financial, and operational risks. MEYAR aims to make contract compliance review faster, more accessible, and easier to understand.
 
-## Backend setup
+## Solution
 
-### 1. Create and activate a virtual environment
+MEYAR automates the contract compliance review process by combining document extraction, retrieval-augmented generation, and AI analysis.
 
-**macOS / Linux**
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate
-```
+The system identifies potential compliance violations, highlights legal risks, generates compliance scores, and provides practical recommendations to improve contract quality.
 
-**Windows**
-```cmd
-cd backend
-python -m venv venv
-venv\Scripts\activate
-```
+## How It Works
 
-### 2. Install dependencies
+1. The user uploads a contract PDF.
+2. The system extracts contract text using PyMuPDF.
+3. Relevant legal references are retrieved from the legal knowledge base using RAG and ChromaDB.
+4. The AI analyzes the contract against Saudi regulations.
+5. The platform generates a compliance report with risks, scores, and recommendations.
 
-```bash
-pip install -r requirements.txt
-```
+## Key Features
 
-> First run downloads the `all-MiniLM-L6-v2` sentence-transformer model (~80 MB) and builds the ChromaDB index from the GTPL knowledge base. This takes 1–3 minutes once; subsequent starts are instant.
+- Contract PDF upload
+- Contract text extraction
+- Saudi legal knowledge base
+- RAG-based legal retrieval
+- AI-powered compliance analysis
+- Compliance score generation
+- Risk detection
+- Actionable recommendations
+- Modern React frontend
+- FastAPI backend
 
-### 3. Configure environment
+## Tech Stack
 
-Copy `.env.example` to `.env` and fill in your OpenAI API key:
+- Python
+- FastAPI
+- React + Vite
+- OpenAI API
+- ChromaDB
+- RAG
+- PyMuPDF
 
-```bash
-cp .env.example .env
-```
+## Architecture
 
-`.env`:
-```
-OPENAI_API_KEY=your_openai_api_key_here
-CORS_ORIGINS=http://localhost:5173
-```
+Contract Upload → Content Extraction → Legal Knowledge Base → RAG Retrieval → AI Analysis → Compliance Report
 
-### 4. Start the backend
+## Future Roadmap
 
-```bash
-uvicorn main:app --reload --port 8000
-```
+- Add support for more Saudi regulations
+- Improve Arabic contract analysis
+- Add source citations and confidence scores
+- Compare contract versions
+- Generate compliant clause suggestions
+- Integrate with enterprise and government platforms
+- Improve explainable AI for legal review
 
-Health check: [http://localhost:8000/health](http://localhost:8000/health)
+## Disclaimer
 
----
-
-## Frontend setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173)
-
----
-
-## How it works
-
-1. You upload a PDF contract in the browser.
-2. The frontend POSTs it to `POST /analyze-contract`.
-3. The backend:
-   - Extracts text with PyMuPDF (up to 50 pages).
-   - Retrieves the top 10 most relevant GTPL articles from ChromaDB using semantic search.
-   - Sends the contract text + retrieved GTPL context to the OpenAI model in a single prompt.
-   - The AI model identifies 8–20 clauses, classifies each as compliant / medium / high, and generates recommendations, impact analysis, and a negotiation letter — citing only retrieved GTPL articles.
-4. The frontend renders the full report in the existing UI (score ring, clause table, negotiation draft, impact cards).
-
-If the backend is offline, the frontend automatically falls back to built-in mock data so the demo always works.
-
----
-
-## API
-
-### `POST /analyze-contract`
-
-| Field | Value |
-|-------|-------|
-| Content-Type | `multipart/form-data` |
-| Field name | `file` |
-| Accepted type | PDF only |
-
-**Response** — JSON matching the frontend `analysis` shape:
-```json
-{
-  "fileName": "contract.pdf",
-  "clausesReviewed": 14,
-  "score": 72,
-  "counts": { "compliant": 8, "medium": 4, "high": 2 },
-  "distribution": [...],
-  "topRisks": [...],
-  "clauses": [...],
-  "impact": [...],
-  "negotiation": "..."
-}
-```
-
----
-
-## Troubleshooting
-
-**ChromaDB index seems corrupt or empty** — delete `backend/chroma_db/` and restart the server. The index rebuilds automatically.
-
-**`sentence_transformers` installation fails** — make sure you have a C++ build toolchain. On Windows install [Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
-
-**OpenAI API returns an error** — verify `OPENAI_API_KEY` is set correctly in `.env`.
-
----
-
-## Legal disclaimer
-
-MEYAR is a compliance **screening** tool, not legal advice. All findings are sourced exclusively from the provided GTPL knowledge base. Consult a qualified Saudi legal professional before acting on any output.
-# MEYAR-Contract-Compliance
+MEYAR is a prototype built for educational and project purposes. It is not a replacement for professional legal advice.
