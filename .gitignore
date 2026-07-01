@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+__MACOSX/
+._*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# Python
+venv/
+virtual_env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ChromaDB generated index
+backend/chroma_db/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.cache/
+.vite/
+
+# Notebooks
+.ipynb_checkpoints/
