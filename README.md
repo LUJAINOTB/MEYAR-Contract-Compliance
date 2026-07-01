@@ -146,3 +146,4 @@ If the backend is offline, the frontend automatically falls back to built-in moc
 ## Legal disclaimer
 
 MEYAR is a compliance **screening** tool, not legal advice. All findings are sourced exclusively from the provided GTPL knowledge base. Consult a qualified Saudi legal professional before acting on any output.
+# MEYAR-Contract-Compliance
